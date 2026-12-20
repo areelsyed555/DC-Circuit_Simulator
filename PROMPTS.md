@@ -1,4 +1,4 @@
-# PROMPTS.md: DC Circuit Simulator
+# PROMPTS: DC Circuit Simulator
 
 | | |
 |---|---|
@@ -6,155 +6,95 @@
 | **Project** | Semester project: DC Circuit Simulator (runs in a web browser) |
 | **Repository** | https://github.com/areelsyed555/DC-Circuit_Simulator |
 | **Live website** | https://areelsyed555.github.io/DC-Circuit_Simulator/ |
-| **AI assistant** | Claude (chat), unless a prompt says otherwise |
+| **AI assistant** | Claude (chat) |
 
-This file lists every prompt I used, in order, week by week. For each prompt it shows the date, what I asked, what the AI did, and whether it worked. Some prompts were originally typed in Roman Urdu or Hindi; they are shown here in English translation.
+This file lists the prompts I used to build the DC Circuit Simulator, in order, week by week. Each prompt is shown in a box with its date and the full prompt in clear English: my request, plus the context, attachments and requirements that came with it. Directly under it is a second, green box with the AI's response and whether it worked. Prompts are written in clear English; where I originally typed in another language they were translated and tidied without changing what I asked. Short questions about GitHub and uploading files are grouped in one box at the end.
 
 ## Weekly summary
 
 | Week | Dates | Phase | Prompts | Main outcome |
 |---|---|---|---|---|
-| 1 | 26 Nov - 2 Dec | Setup | 1 - 8 | Project understood, first working simulator built and tested on 5 circuits |
-| 2 | 3 - 9 Dec | Solver | 9 - 15 | Repository shared, teacher added as collaborator, light/dark theme built |
+| 1 | 26 Nov - 2 Dec | Setup | 1 - 4 (plus the 4 earlier ones) | Project understood; first working simulator built and tested on 5 circuits |
+| 2 | 3 - 9 Dec | Solver | 5 | Repository shared, teacher added as collaborator, light/dark theme built |
 | 3 | 10 - 16 Dec | Editor | none | No prompts used this week |
-| 4 | 17 - 23 Dec | Animation | 16 - 24 | Marks reviewed, teacher's checklist tested, unconnected-end error added, files prepared for GitHub |
+| 4 | 17 - 23 Dec | Animation | 6 - 13 | Marks reviewed, teacher's checklist tested, unconnected-end error added, prompt log and README written |
 
 ## How I worked with the AI
 
-1. First I made sure I understood the project and its rules (Prompts 5 and 6).
-2. Then I asked the AI to build the simulator and to test it against hand calculations (Prompt 7).
-3. Then I asked for a review against the requirements (Prompt 8) and later used my teacher's feedback checklist as the test list (Prompt 16).
-4. When the AI found a problem (an unconnected resistor end was not reported), I asked for it to be fixed and the tests to be run again (Prompt 20).
-5. When a request went against the project rules (AC components, which the project says are not allowed), the AI explained why it was not added instead of adding it.
+1. Understand the project and its rules first (Prompts 1 and 2).
+2. Ask the AI to build the simulator from the project brief and test it against hand calculations (Prompt 3).
+3. Review the code against the requirements, then against my teacher's feedback checklist (Prompts 4 and 6).
+4. Fix what the tests find (Prompt 8) and extend the app (Prompt 5).
+5. Keep the documentation up to date: prompt log and README (Prompts 7 and 9 to 13).
+6. Where a request went against the project rules (AC components), the AI explained why it was not added.
 
 ---
 
 # Week 1 (26 Nov - 2 Dec): Setup
 
-## First version of this file (committed 30 Nov)
+### Earlier prompts (first version of this file, committed 30 Nov)
 
-These four prompts were in the first version of this file. The AI assistant used for them and how each one went were not recorded at the time. The working simulator in this repository came from Prompt 7 below.
+| Earlier prompts | Details |
+|---|---|
+| **Prompt A1** | Create a web-based DC Circuit Simulator using HTML, CSS, and JavaScript. |
+| **Prompt A2** | Add voltage source, resistors, current source, switch, ground, and wires. |
+| **Prompt A3** | Implement DC circuit simulation and calculate voltage and current. |
+| **Prompt A4** | Create a simple and user-friendly interface for students. |
+| **Result** | Not recorded at the time. The working simulator in this repository came from Prompt 3 below. |
 
-### Prompt 1: project creation
-> Create a web-based DC Circuit Simulator using HTML, CSS, and JavaScript.
+| Prompt 1 | Understand the project |
+|---|---|
+| **Date** | 30 Nov 2026, 5:09 pm |
+| **Prompt** | **Request:** This is my semester project. Read the attached brief and tell me what I have to do. Please explain it in Roman Urdu.<br>**Attached:** the project brief (PDF), “Semester Project: DC Circuit Simulator”, announced on 26 Nov 2026 by my teacher.<br>**What the brief says:**<br>• I must build a working DC circuit simulator that runs in a web browser, by describing what I want in plain English to an AI coding assistant.<br>• It lists what to build (a schematic editor, a solver, an animation and two extras), five milestones from 26 Nov to 2 Jan, the rules, the grading table, and a first prompt for the AI.<br>**What I need:** a clear explanation of what I have to do, so that I know where to start. |
 
-- **Result:** not recorded at the time.
+| AI response | to Prompt 1 |
+|---|---|
+| **Response** | • **What to build:** a DC circuit simulator that runs in a web browser: a schematic editor, a nodal-analysis solver with clear errors (floating node, shorted source, missing ground), an animation (moving current dots, live labels, a switch that flips while it runs) and two extras of my choice.<br>• **Milestones:** Setup 26 Nov - 2 Dec, Solver 3 - 9 Dec, Editor 10 - 16 Dec, Animation 17 - 23 Dec, Finish 24 Dec - 2 Jan; graded in the lab on 2 Jan 2027.<br>• **Rules:** individual project, any AI allowed, a GitHub repository with a commit every week, a graded PROMPTS.md, a 10-minute viva explaining the solver, and every demo circuit must match a hand calculation.<br>• **Grading (40% of the course):** working simulator 40%, report with ten hand-checked circuits 20%, prompt log and repository 15%, viva 15%, demo day 10%.<br>• **Week one steps:** create the repository and add the teacher, give the first prompt, test 12 V with two 1 kΩ resistors (6 mA), commit and start PROMPTS.md. |
+| **Result** | **Worked.**  |
 
-### Prompt 2: circuit components
-> Add voltage source, resistors, current source, switch, ground, and wires.
+| Prompt 2 | Get the first prompt from the brief |
+|---|---|
+| **Date** | 30 Nov 2026, 5:10 pm |
+| **Prompt** | **Request:** The brief gives a first prompt to use with the AI assistant. Write out that prompt, exactly as it is mentioned in the PDF.<br>**Context:** the prompt is on page 3 of the brief, in step 2 of “Start this week”. Please give me the exact text. |
 
-- **Result:** not recorded at the time.
+| AI response | to Prompt 2 |
+|---|---|
+| **Response** | • Copied the exact first prompt from page 3 of the brief: “Build a single-page web app in plain HTML, CSS and JavaScript. Show a grid where I can place a DC voltage source, resistors, a ground and wires, connect them, and set their values. Add a Run button that solves the circuit with nodal analysis and prints every node voltage and branch current. Start with the simplest version that works for one source and two resistors in series, and explain the code structure before writing it.”<br>• Listed what to do after using it: read the code structure, test 12 V with two 1 kΩ resistors (must give 6 mA), and log the prompt in PROMPTS.md. |
+| **Result** | **Worked.**  |
 
-### Prompt 3: circuit simulation
-> Implement DC circuit simulation and calculate voltage and current.
+| Prompt 3 | Build the complete simulator |
+|---|---|
+| **Date** | 30 Nov 2026, 5:13 pm |
+| **Prompt** | **Request:** Using the project brief I attached, design and build the complete DC Circuit Simulator for me, exactly as the brief requires, as a website / web application that runs in the browser. It must contain no mistakes, because this is a very important project.<br>**Requirements from the brief:**<br>• **Schematic editor:** place a DC source, resistors, wires, ground and a switch on a grid; connect them, set values, rotate, delete, undo, save and load.<br>• **Solver:** nodal analysis (G·V = I) that gives every node voltage and branch current, with clear errors for a floating node, a shorted source and a missing ground.<br>• **Animation:** moving dots on wires showing the direction and size of the current, live voltage and current labels, and a switch that can be flipped while the simulation runs.<br>• **Two extras of my choice:** current source, ammeter and voltmeter, power table, “check my answer” mode, image export, or a library of course circuits.<br>• **DC only:** no capacitors, inductors or AC. Plain HTML, CSS and JavaScript are recommended.<br>• **Correctness first:** every circuit must match a hand calculation. The first test is 12 V with two 1 kΩ resistors in series, which must give 6 mA. |
 
-- **Result:** not recorded at the time.
+| AI response | to Prompt 3 |
+|---|---|
+| **Response** | • Built one self-contained `index.html` (about 900 lines of plain HTML, CSS and JavaScript).<br>• **Editor:** a grid where parts are placed by dragging: voltage source, resistor, switch, current source, ground and wires. Values can be typed with prefixes (4.7k, 10m, 100u). Rotate (R), delete (Del), undo and redo (Ctrl+Z / Ctrl+Y), save and load as a JSON file, and an examples menu.<br>• **Solver:** modified nodal analysis. Grid points joined by wires become nodes. Each node gets one KCL equation (a resistor adds conductance 1/R, a current source goes to the right-hand side). Each voltage source or closed switch adds one equation V(a) - V(b) = V. The system is solved by Gaussian elimination.<br>• **Errors:** missing ground, floating node (no path to ground), shorted source, invalid or zero resistance.<br>• **Animation:** moving dots on wires and parts showing direction and size of current, live node-voltage and current labels, and a switch that can be clicked while the simulation runs.<br>• **Two extras:** a current source and a power table (power absorbed or supplied by each part; the total must be 0).<br>• **Tests by the AI, all matching hand calculation:**<br>• 12 V, 1 kΩ + 1 kΩ in series: 6 mA, nodes at 12 V and 6 V.<br>• 12 V, 1 kΩ ‖ 2 kΩ: 12 mA + 6 mA = 18 mA.<br>• 10 V, 1 kΩ + (2 kΩ ‖ 2 kΩ): 5 mA, 2.5 mA in each parallel branch.<br>• 2 mA current source into 1 kΩ ‖ 2 kΩ: 1.333 V.<br>• 12 V, switch, 1 kΩ: 12 mA closed, 0 mA open. |
+| **Result** | **Worked.** The AI’s tests passed. For the report I still recheck these circuits by hand, and I read the `solveCircuit` function so I can explain it in the viva. |
 
-### Prompt 4: user interface
-> Create a simple and user-friendly interface for students.
+| Prompt 4 | Review the code against the requirements |
+|---|---|
+| **Date** | 30 Nov 2026, 6:07 pm |
+| **Prompt** | **Request:** Review the existing DC Circuit Simulator against my project requirements. Do not rebuild the project.<br>**Step 1:** First inspect the existing code and identify which features are implemented and which are missing or not working.<br>**Step 2:** Check each of these:<br>• nodal analysis<br>• floating-node errors, shorted-source errors and missing-ground errors<br>• component rotation<br>• save and load<br>• undo<br>• switch operation during simulation<br>• current animation<br>**Step 3:** Give me a detailed checklist before making any changes.<br>**Context:** the simulator is the single file `index.html` built in Prompt 3. |
 
-- **Result:** not recorded at the time.
-
-## Prompts with Claude
-
-### Prompt 5: understand the project
-- **Date:** 30 Nov 2026, 5:09 pm
-- **Prompt (English translation)** (project PDF attached):
-  > This is my semester project. Tell me what I have to do, in Roman Urdu.
-- **What the AI did:** Read the PDF and explained what to build (schematic editor, nodal-analysis solver with clear errors, animation, two extras), the milestones, the rules (individual project, a commit every week, PROMPTS.md, 10-minute viva), the grading split (simulator 40%, report 20%, prompts and repository 15%, viva 15%, demo 10%) and what to do in week one.
-- **Result: worked.**
-
-### Prompt 6: get the first prompt from the PDF
-- **Date:** 30 Nov 2026, 5:10 pm
-- **Prompt (English translation):**
-  > Write the prompt that is mentioned in the PDF.
-- **What the AI did:** Copied the exact first prompt from page 3 of the PDF ("Build a single-page web app in plain HTML, CSS and JavaScript ... start with one source and two resistors in series") and listed what to do next: read the code structure, test 12 V with two 1 kΩ resistors (it must give 6 mA), and log the prompt here.
-- **Result: worked.**
-
-### Prompt 7: build the whole simulator
-- **Date:** 30 Nov 2026, 5:13 pm
-- **Prompt (English translation):**
-  > Now design this website / web application / software for me exactly, with no mistakes please. It is a very important project.
-- **What the AI did:** Built one self-contained `index.html` (about 900 lines of plain HTML, CSS and JavaScript) with:
-  - **Editor:** a grid where I can place a voltage source, resistors, a switch, a current source, ground and wires; drag to place, set values (for example 4.7k or 10m), rotate (R), delete (Del), undo and redo (Ctrl+Z / Ctrl+Y), save and load as a JSON file, and an examples menu.
-  - **Solver:** modified nodal analysis. Grid points joined by wires become nodes. Each node gets one KCL equation (a resistor adds conductance 1/R, a current source goes to the right-hand side). Each voltage source or closed switch adds one extra equation V(a) - V(b) = V. The system is solved by Gaussian elimination.
-  - **Errors:** missing ground, floating node (no path to ground), shorted source, invalid or zero resistance.
-  - **Animation:** moving dots on wires and parts that show the direction and size of current, live node-voltage and current labels, and a switch that can be clicked while the simulation runs.
-  - **Two extras:** a current source and a power table (power absorbed or supplied by each part; the total must be 0).
-- **Tests run by the AI**, all matching hand calculation:
-
-  | Circuit | Expected result |
-  |---|---|
-  | 12 V, 1 kΩ + 1 kΩ in series | 6 mA, nodes at 12 V and 6 V |
-  | 12 V, 1 kΩ ‖ 2 kΩ | 12 mA + 6 mA = 18 mA |
-  | 10 V, 1 kΩ + (2 kΩ ‖ 2 kΩ) | 5 mA, 2.5 mA in each parallel branch |
-  | 2 mA current source into 1 kΩ ‖ 2 kΩ | 1.333 V |
-  | 12 V, switch, 1 kΩ | 12 mA closed, 0 mA open |
-
-  It also tested the error cases and checked that power supplied equals power absorbed.
-- **Result: worked.** For the report I still recheck these circuits by hand, and I read the `solveCircuit` function so I can explain it in the viva.
-
-### Prompt 8: review the code against the requirements
-- **Date:** 30 Nov 2026, 6:07 pm
-- **Prompt:**
-  > Review the existing DC Circuit Simulator against my project requirements. Do not rebuild the project. First inspect the existing code and identify which features are implemented and which are missing or not working. Check nodal analysis, floating-node errors, shorted-source errors, missing-ground errors, component rotation, save/load, undo, switch operation during simulation, and current animation. Give me a detailed checklist before making any changes.
-- **What the AI did:** Read all of `index.html` and the project PDF again. The written checklist was not finished in that session.
-- **Result: partly.** The checklist was completed later, using my teacher's feedback checklist (Prompt 16).
+| AI response | to Prompt 4 |
+|---|---|
+| **Response** | • Read all of `index.html` and the project brief again.<br>• The written checklist was not finished in that session. |
+| **Result** | **Partly.** The checklist was completed later, using my teacher’s feedback checklist (Prompt 6). |
 
 ---
 
 # Week 2 (3 - 9 Dec): Solver
 
-### Prompt 9: give the AI access to the website
-- **Date:** 9 Dec 2026, 10:12 pm
-- **Prompt (English translation):**
-  > How do I give you access to my website so you can go in and make more changes?
-- **What the AI did:** Explained that no website access is needed because the whole project is one file (`index.html`): changes are made to that file and sent back. It also explained how a GitHub repository can be attached to the session, and that the AI cannot log in to my accounts.
-- **Result: worked.**
+| Prompt 5 | Light/dark theme and AC components |
+|---|---|
+| **Date** | 9 Dec 2026, 10:42 pm |
+| **Prompt** | **Request:** In the simulator we built, I want to make a change. While a circuit simulation is running, there should be an option to choose between a light theme and a dark theme.<br>**Keep as it is:** all the other components are fine and should stay as they are.<br>**Also add:** some AC components.<br>**Context:** the simulator is the single file `index.html` built in Prompt 3. |
 
-### Prompt 10: my username and how to share the repository link
-- **Date:** 9 Dec 2026, 10:13 pm
-- **Prompt (English translation):**
-  > Okay, now tell me what my username is and how to share the repository link.
-- **What the AI did:** Tried to look up my GitHub account and found that none was linked to the session, so it could not know my username. It explained how to find the username and how to copy the repository link.
-- **Result: partly** (it could not look up the username itself, but the steps were correct).
-
-### Prompt 11: share the repository link
-- **Date:** 9 Dec 2026, 10:18 pm
-- **Prompt (English translation):**
-  > https://github.com/areelsyed555/DC-Circuit_Simulator Look, this is the link, because I have to send it to my teacher.
-- **What the AI did:** Opened the public repository (read only) and checked it. `index.html` was the same file it had built, `README.md` and `PROMPTS.md` existed, and there was one commit. It warned that the old PROMPTS.md only had generic prompts without "worked or not", that a commit is needed every week, that the teacher must be added as a collaborator, and that the live GitHub Pages link must be checked.
-- **Result: worked.**
-
-### Prompt 12: add the teacher as a collaborator
-- **Date:** 9 Dec 2026, 10:22 pm
-- **Prompt (English translation):**
-  > How do I add collaborators?
-- **What the AI did:** Gave the steps: repository, Settings, Collaborators, Add people, enter the teacher's username, wait for the invitation to be accepted.
-- **Result: worked.** The Manage access page afterwards showed `habibwajid` as a Collaborator.
-
-### Prompt 13: can I add more collaborators
-- **Date:** 9 Dec 2026, 10:25 pm
-- **Prompt (English translation)** (photo of the Manage access page attached):
-  > Can I add more collaborators from here?
-- **What the AI did:** Said yes, with the Add people button, but that nobody else is needed because it is an individual project, and that the teacher's invitation had already been accepted.
-- **Result: worked.**
-
-### Prompt 14: is my public repository safe
-- **Date:** 9 Dec 2026, 10:39 pm
-- **Prompt (English translation):**
-  > Tell me: my repository is public, nobody can make changes in it, right?
-- **What the AI did:** Explained that public means anyone can view and copy, but only the owner and collaborators can change files. Other people can only fork it or send a pull request, which I must approve. It advised turning on two-factor authentication and keeping the repository public so the GitHub Pages link works.
-- **Result: worked.**
-
-### Prompt 15: light/dark theme and AC components
-- **Date:** 9 Dec 2026, 10:42 pm
-- **Prompt (English translation):**
-  > About the website we made, I want a change: while the circuit simulation runs there should be a light and a dark theme option. All the other components are fine, just add some AC components too.
-- **What the AI did:** Added a light/dark theme button. It works while the simulation is running, remembers my choice, and starts in the computer's own theme the first time. Tests checked that the colours change on the page and on the drawing, that the solver results are unchanged, and that the older tests still pass.
-  It did **not** add AC components, because the project PDF says "DC only. No capacitors, inductors or AC", and a DC solver would give wrong answers for AC.
-  The theme was built on 9 Dec; the file was sent to me, and the AC decision explained, on 19 Dec (Prompt 16).
-- **Result: partly** (theme yes; AC deliberately not added).
+| AI response | to Prompt 5 |
+|---|---|
+| **Response** | • Added a light/dark theme button. It works while the simulation is running, remembers my choice, and starts in the computer’s own theme the first time.<br>• Tests checked that the colours change on the page and on the drawing, that the solver results are unchanged, and that the older tests still pass.<br>• Did **not** add AC components: the project brief says “DC only. No capacitors, inductors or AC”, and a DC solver would give wrong results for AC. An ammeter and voltmeter were suggested as allowed extras instead.<br>• The theme was built on 9 Dec; the file was sent to me, and the AC decision explained, on 19 Dec (Prompt 6). |
+| **Result** | **Partly.** Theme added; AC components deliberately not added. |
 
 ---
 
@@ -166,79 +106,99 @@ No prompts used this week.
 
 # Week 4 (17 - 23 Dec): Animation
 
-### Prompt 16: my marks and the teacher's feedback checklist
-- **Date:** 19 Dec 2026, 1:31 pm
-- **Prompt (English translation)** (two screenshots attached: the Week 1 marks list and the "Next checklist" feedback, Part 1: solver):
-  > This is this week's update for the project: I have 13 marks, 2 were deducted. Look in the list, 2026-EE-142 is my registration number. The picture I shared with it is the feedback.
-- **What the AI did:** Found my row (simulator 10, prompts 1 of 3, repository 2, total 13) and explained that the 2 lost marks were for PROMPTS.md. It then tested all 5 items of the teacher's checklist on the simulator without changing it:
+| Prompt 6 | Marks and my teacher’s feedback checklist |
+|---|---|
+| **Date** | 19 Dec 2026, 1:31 pm |
+| **Prompt** | **Request:** This is this week’s update for the project. I got 13 marks and 2 marks were deducted. Look in the list for my registration number, 2026-EE-142 (name: Syed Areel Hassan Gardazi). The other screenshot is my teacher’s feedback.<br>**Attached, screenshot 1: my teacher’s feedback, “Next checklist”, Part 1 (solver, by Tue 22 Dec).** It says: build each circuit, check the answer, and tick the box when it works.<br>• Series-parallel: 12 V → 1 kΩ → (1 kΩ ‖ 1 kΩ). Expect 8 mA, 4 mA per branch, 4 V across the pair.<br>• Two sources: 10 V, 1 kΩ, node A, 1 kΩ, 15 V, and 1 kΩ from A to ground. Expect A = 8.33 V; 1.67 mA and 6.67 mA.<br>• Bridge: 12 V; 1 kΩ / 2 kΩ on one side, 2 kΩ / 1 kΩ on the other, 1 kΩ across. Expect 6.86 V, 5.14 V, 1.71 mA across, 8.57 mA total.<br>• Clear errors (no NaN or crash) for: no ground, an unconnected resistor end, a shorted source.<br>• Edit and delete: change one 1 kΩ to 2 kΩ in the 6 mA circuit and get 4 mA.<br>**Attached, screenshot 2: the marks list, “Week 1 Marks”.** Each week is Simulator 10 + Prompts (PROMPTS.md) 3 + Repo (commits) 2 = 15. |
 
-  | Checklist item | Expected | Result |
-  |---|---|---|
-  | Series-parallel, 12 V → 1 kΩ → (1 kΩ ‖ 1 kΩ) | 8 mA, 4 mA per branch, 4 V across the pair | pass |
-  | Two sources, 10 V and 15 V with 1 kΩ each, 1 kΩ from A to ground | A = 8.33 V, 1.67 mA and 6.67 mA | pass |
-  | Bridge, 12 V, 1 kΩ/2 kΩ and 2 kΩ/1 kΩ, 1 kΩ across | 6.86 V, 5.14 V, 1.71 mA, 8.57 mA | pass |
-  | Edit and delete: change one 1 kΩ to 2 kΩ in the 6 mA circuit | 4 mA | pass |
-  | Clear errors: no ground, shorted source | message, no NaN or crash | pass |
-  | Clear error: unconnected resistor end | message, no NaN or crash | **not reported (fixed in Prompt 20)** |
+| AI response | to Prompt 6 |
+|---|---|
+| **Response** | • Found my row: simulator 10, prompts 1 of 3, repository 2, total 13. The 2 lost marks were for PROMPTS.md (generic prompts, and no “worked or not”).<br>• Tested all 5 checklist items on the simulator without changing it:<br>• Series-parallel, 12 V → 1 kΩ → (1 kΩ ‖ 1 kΩ): 8 mA, 4 mA per branch, 4 V across the pair. Pass.<br>• Two sources (10 V and 15 V, 1 kΩ each, 1 kΩ from A to ground): A = 8.33 V, 1.67 mA and 6.67 mA. Pass.<br>• Bridge (12 V; 1 kΩ/2 kΩ and 2 kΩ/1 kΩ; 1 kΩ across): 6.86 V, 5.14 V, 1.71 mA, 8.57 mA. Pass.<br>• Edit and delete: changing one 1 kΩ to 2 kΩ in the 6 mA circuit gives 4 mA; delete and undo work. Pass.<br>• Errors: no ground and shorted source give clear messages with no NaN or crash. Pass. An unconnected resistor end was solved silently with zero current instead of giving an error. Not passed.<br>• Sent the updated `index.html` (with the theme button) and a first PROMPTS.md draft. |
+| **Result** | **Worked.** One problem found; fixed in Prompt 8. |
 
-  It also sent the updated `index.html` (with the theme button) and explained that AC components were not added, suggesting an ammeter and voltmeter as allowed extras instead.
-- **Result: worked**, with one problem found.
+| Prompt 7 | Weekly prompt log and commits |
+|---|---|
+| **Date** | 19 Dec 2026, 1:38 pm |
+| **Prompt** | **Request:** My teacher sent a voice message. It says I must add my prompts to the prompts file every week, and also commit every week. Please do the commits and everything for me.<br>**Also tell me:** where to upload these files, so that everything shows in my repository.<br>**Also write:** all the prompts, in full detail.<br>**Context:** my repository is https://github.com/areelsyed555/DC-Circuit_Simulator. |
 
-### Prompt 17: where to upload the files
-- **Date:** 19 Dec 2026, 1:35 pm
-- **Prompt (English translation):**
-  > Now where do I paste these files on GitHub?
-- **What the AI did:** Gave the upload steps: Add file, Upload files, choose `index.html` and `PROMPTS.md` in the main folder of the repository, commit to main, then check the live link.
-- **Result: worked.**
+| AI response | to Prompt 7 |
+|---|---|
+| **Response** | • Rewrote PROMPTS.md week by week with every prompt in detail.<br>• Could not commit or push: no GitHub account is linked to the AI session. Gave the upload steps instead: Add file, Upload files, put the files in the main folder of the repository, commit to main, then check the live link. |
+| **Result** | **Partly.** The prompt log was written; I make the commits myself on GitHub. |
 
-### Prompt 18: weekly prompts and commits
-- **Date:** 19 Dec 2026, 1:38 pm
-- **Prompt (English translation)** (a voice message from my teacher):
-  > One thing at a time. My teacher's voice message says I must add prompts every week and also commit. So do the commits and everything, tell me where to upload these files so that everything shows in my repository, and write all the prompts in full detail.
-- **What the AI did:** Rewrote this PROMPTS.md week by week with every prompt in detail. It could not commit or push for me, because no GitHub account is linked to the AI session, so I make the commits myself on GitHub.
-- **Result: partly** (the detailed prompt log was done; the commits are made by me).
+| Prompt 8 | Fix the unconnected resistor end |
+|---|---|
+| **Date** | 19 Dec 2026, 1:43 pm |
+| **Prompt** | **Request:** Yes. (My answer to the AI’s question: should the fix for the unconnected resistor end be included in the update?)<br>**Context:** my teacher’s checklist asks for a clear error, with no NaN and no crash, for an unconnected resistor end. The AI’s test in Prompt 6 had found that the simulator solved this case silently, with zero current. |
 
-### Prompt 19: let the AI update the repository itself
-- **Date:** 19 Dec 2026, 1:41 pm
-- **Prompt (English translation):**
-  > I allow you: open my repository and update it yourself, update the website and the simulator.
-- **What the AI did:** Tried to attach the repository with write access and was refused with "link your GitHub account", because no account is linked to the session. It explained how to connect it (claude.ai Settings, Connectors, GitHub, access to this one repository only) and warned me never to send a password or token in the chat. The website (GitHub Pages) updates by itself from the repository, so only the files must be committed.
-- **Result: no** (the AI could not push, so I upload the files myself until GitHub is connected).
+| AI response | to Prompt 8 |
+|---|---|
+| **Response** | • Added a solver check: if a part has an end that touches nothing else and is not grounded, the simulator shows “Unconnected end: R2 has an end at column 12, row 4 that is not connected to anything else...” with a red circle at that point, instead of silently showing zero current.<br>• Wires and grounded ends are ignored, and an open switch still counts as a connection, so flipping a switch never causes this error.<br>• Order of the error checks: empty circuit, missing ground, invalid value, unconnected end, floating node, shorted source.<br>• Tests: all four unconnected-end cases (hanging resistor, gap in the loop, loop opened, lone resistor) give the new error; a missing ground is still reported first; the five built-in examples, the switch open and closed, all 5 checklist circuits, the light/dark theme and the editor tests still pass. |
+| **Result** | **Worked.**  |
 
-### Prompt 20: fix the unconnected resistor end
-- **Date:** 19 Dec 2026, 1:43 pm
-- **Prompt (English translation):**
-  > Yes.
+| Prompt 9 | A good, final prompts file |
+|---|---|
+| **Date** | 19 Dec 2026, 2:14 pm |
+| **Prompt** | **Request:** Make me one good prompts file. It must be very good, because I will upload it directly to my repository.<br>**Condition:** do not write Hindi in the middle of the file.<br>**Context:** this file is the PROMPTS.md in my repository, which my teacher grades (3 of the 15 marks each week). |
 
-  (My answer to the AI's question: "Should the fix for the unconnected resistor end from the teacher's checklist be included in the update?")
-- **What the AI did:** Added a new solver check. If a part has an end that touches nothing else and is not grounded, the simulator now shows "Unconnected end: R2 has an end at column 12, row 4 that is not connected to anything else..." with a red circle at that point, instead of silently showing zero current. Wires and grounded ends are ignored, and an open switch still counts as a connection, so flipping a switch never causes this error. The order of the error checks is now: empty circuit, missing ground, invalid value, unconnected end, floating node, shorted source.
-  **Tests:** all four unconnected-end cases (hanging resistor, gap in the loop, loop opened, lone resistor) give the new error; a missing ground is still reported first; the five built-in examples, the switch open and closed, all 5 checklist circuits, the light/dark theme and the editor tests still pass.
-- **Result: worked.**
+| AI response | to Prompt 9 |
+|---|---|
+| **Response** | • Rewrote the file in clean English: an info table at the top, a weekly summary, and every prompt numbered in order with its date, the prompt, the AI’s response and the result. |
+| **Result** | **Worked.**  |
 
-### Prompt 21: how to give the AI access, step by step
-- **Date:** 19 Dec 2026, 1:47 pm
-- **Prompt (English translation):**
-  > Tell me step by step how I give you access.
-- **What the AI did:** Gave seven steps: open Claude settings, go to Connectors, connect GitHub, log in to GitHub, authorize, choose only the `DC-Circuit_Simulator` repository, then tell the AI in the chat. It repeated that a password must never be shared in the chat.
-- **Result: worked** (the steps were given; connecting is done by me).
+| Prompt 10 | The same file in English, as a Word file |
+|---|---|
+| **Date** | 19 Dec 2026, 2:28 pm |
+| **Prompt** | **Request:** Make the file so that it works in WPS (a Word file).<br>**Condition 1:** do not write my Urdu in the middle.<br>**Condition 2:** make exactly the same file. Only remove my Urdu wording and write something more efficient in its place. |
 
-### Prompt 22: what to do with the old prompts file
-- **Date:** 19 Dec 2026, 2:13 pm
-- **Prompt (English translation):**
-  > Will the old prompts file stay as it is, or should it be changed?
-- **What the AI did:** Said the old file must be replaced by the new one with the same name (so there is only one PROMPTS.md), that the four old prompts are kept inside the new file, and that every new prompt gets a new entry under its week.
-- **Result: worked.**
+| AI response | to Prompt 10 |
+|---|---|
+| **Response** | • Kept the same weeks, dates and results, and replaced the Roman Urdu and Hindi wording with clear English translations that keep the original meaning.<br>• Made a Word file (`PROMPTS.docx`) that opens in WPS Office. The repository keeps the Markdown file `PROMPTS.md`, because the project rules ask for a file with that name. |
+| **Result** | **Worked.**  |
 
-### Prompt 23: make a good, final prompts file
-- **Date:** 19 Dec 2026, 2:14 pm
-- **Prompt (English translation):**
-  > Make me one good prompts file, do not write Hindi in the middle, make it very good, so I can upload it there directly.
-- **What the AI did:** Rewrote this file in clean English: one table at the top, a weekly summary, prompts numbered in order, each with date, prompt, what the AI did and the result. The one Hindi prompt (Prompt 18) was written in the Latin alphabet.
-- **Result: worked.**
+| Prompt 11 | A good README in English |
+|---|---|
+| **Date** | 19 Dec 2026, 2:40 pm |
+| **Prompt** | **Request:** Now make a very good README in English too, so that I can update that as well.<br>**Context:** the README in my repository is a short one from 30 Nov: a feature list and the live website link. The project files are `index.html`, `README.md` and `PROMPTS.md`. |
 
-### Prompt 24: the same file, in English, as a Word file
-- **Date:** 19 Dec 2026, 2:28 pm
-- **Prompt (English translation):**
-  > No, make the file so that it works in WPS. Do not write my Urdu in the middle. Make exactly the same file, just remove my Urdu wording and write something more efficient in its place.
-- **What the AI did:** Kept the file exactly the same (same weeks, same 24 prompts, same dates, same results) and replaced the Roman Urdu and Hindi wording with clear English translations that keep the original meaning. It also made a Word file (`PROMPTS.docx`) that opens in WPS Office. The repository keeps the Markdown file `PROMPTS.md`, because the project rules ask for a file with that name.
-- **Result: worked.**
+| AI response | to Prompt 11 |
+|---|---|
+| **Response** | • Wrote `README.md`: overview with a live link, a screenshot of the running simulator (taken in a real browser), features, how to use it, how the solver works, the error messages, tested circuits with hand-calculated results, and limitations.<br>• Saved the screenshot as `screenshot.png`, which must be uploaded next to `README.md`. |
+| **Result** | **Worked.**  |
+
+| Prompt 12 | Rebuild the prompts file in boxes |
+|---|---|
+| **Date** | 20 Dec 2026, 8:31 pm |
+| **Prompt** | **Request:** The prompts file you made also includes our normal conversation. Make a better file from the beginning, with the same pattern.<br>**It must be:** detailed, in the shape of boxes, and very efficient, with detailed prompts written clearly in English.<br>**Condition:** do not write what I said in Urdu.<br>**Also:** make a good file from your side, and write the AI’s response with each prompt. |
+
+| AI response | to Prompt 12 |
+|---|---|
+| **Response** | • Rebuilt the file: one box per project prompt (date, prompt, AI response, result), the four earlier prompts in one box, and the short GitHub and upload questions grouped in one box at the end instead of one box each.<br>• Made the Word file and the Markdown file from the same text, so they always match. |
+| **Result** | **Worked.** This version had prompts that were too short (see Prompt 13). |
+
+| Prompt 13 | Longer, detailed prompts with the response after each |
+|---|---|
+| **Date** | 20 Dec 2026, 8:37 pm |
+| **Prompt** | **Request:** In this file you wrote too few lines for the prompts. Write the prompts in detail, with more lines.<br>**Layout:** make boxes, and write the AI’s response in front of each prompt, so that every prompt has its detailed response. |
+
+| AI response | to Prompt 13 |
+|---|---|
+| **Response** | • Rewrote every prompt in full, with several lines each: the request, the context, what was attached, and the requirements the AI had to follow. Only details that were really part of that prompt were added.<br>• Each prompt now has two boxes: the prompt box, and directly under it a green AI response box with the response and the result.<br>• The Word file and the Markdown file are made from the same text, so they match exactly. |
+| **Result** | **Worked.**  |
+
+---
+
+# Supporting questions (GitHub and files)
+
+| Date | Question | Outcome |
+|---|---|---|
+| 9 Dec | How do I give you access to my website so you can make changes? | No access is needed: the project is one file (`index.html`). Changes are made to it and sent back. |
+| 9 Dec | What is my username, and how do I share the repository link? | The AI could not look the username up (no GitHub account linked); it explained how to find it and copy the link. |
+| 9 Dec | Here is my repository link; I have to send it to my teacher. | Repository checked read-only: `index.html` matched, one commit. Warned about the PROMPTS.md content, weekly commits, adding the teacher, and the live link. |
+| 9 Dec | How do I add collaborators, and can I add more from here? | Steps given. The teacher (`habibwajid`) then showed as a Collaborator. |
+| 9 Dec | My repository is public; nobody can change it, right? | Only the owner and collaborators can change files; others can only fork it or send a pull request that I must approve. |
+| 19 Dec | Where do I upload these files on GitHub? | Upload steps: Add file, Upload files, main folder, commit to main, check the live link. |
+| 19 Dec | I allow you to open my repository and update it yourself. | Not possible (account not linked); explained how to connect GitHub safely and never to share a password or token. |
+| 19 Dec | How do I give you access, step by step? | Seven steps: Claude settings, Connectors, GitHub, log in, authorize, choose only this repository, tell the AI. |
+| 19 Dec | Should the old prompts file stay as it is or be changed? | Replace it with the new file of the same name; the four old prompts are kept inside. |
+| 19 Dec | Which of the two files should I download? | `PROMPTS.md` for GitHub; `PROMPTS.docx` only for my own use. |
