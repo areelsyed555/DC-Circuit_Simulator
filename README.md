@@ -2,7 +2,18 @@
 
 A DC circuit simulator that runs in your web browser. Draw a circuit on a grid, press **Run**, and see every node voltage and every branch current, with moving dots that show which way the current flows and how large it is.
 
-**Live demo:** https://areelsyed555.github.io/DC-Circuit_Simulator/
+| | |
+|---|---|
+| **Student** | Syed Areel Hassan Gardazi |
+| **Registration number** | 2026-EE-142 |
+| **Course** | EE-100L Electric Circuits, semester project |
+| **Teacher** | Habib Wajid |
+| **Live website** | https://areelsyed555.github.io/DC-Circuit_Simulator/ |
+| **Repository** | https://github.com/areelsyed555/DC-Circuit_Simulator |
+
+**[▶ Open the live simulator](https://areelsyed555.github.io/DC-Circuit_Simulator/)** (nothing to install; it runs in your browser)
+
+**Contents:** [Quick start](#quick-start) · [Features](#features) · [How to use](#how-to-use) · [Error messages](#error-messages) · [How the solver works](#how-the-solver-works) · [Tested circuits](#tested-circuits) · [Limitations](#limitations) · [Project files](#project-files) · [About](#about)
 
 ![The simulator solving a circuit: 10 V source, a 1 kΩ resistor in series with two 2 kΩ resistors in parallel](screenshot.png)
 
@@ -126,4 +137,4 @@ The first five are in the **Examples** menu.
 
 ## About
 
-A semester project for **EE-100L Electric Circuits**, by Syed Areel Hassan Gardazi. Built with the help of an AI assistant (Claude); every prompt and its result is recorded in [PROMPTS.md](PROMPTS.md).
+A semester project for **EE-100L Electric Circuits**, by **Syed Areel Hassan Gardazi** (registration number **2026-EE-142**), taught by Habib Wajid. Live website: https://areelsyed555.github.io/DC-Circuit_Simulator/. Built with the help of an AI assistant (Claude); every prompt and its result is recorded in [PROMPTS.md](PROMPTS.md).
