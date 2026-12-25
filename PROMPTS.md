@@ -18,13 +18,14 @@ This file lists the prompts I used to build the DC Circuit Simulator, in order, 
 | 2 | 3 - 9 Dec | Solver | 5 | Repository shared, teacher added as collaborator, light/dark theme built |
 | 3 | 10 - 16 Dec | Editor | none | No prompts used this week |
 | 4 | 17 - 23 Dec | Animation | 6 - 13 | Marks reviewed, teacher's checklist tested, unconnected-end error added, prompt log and README written |
+| 5 | 24 - 30 Dec | Finish | 14 - 15 | Part 2 checklist (editor and animation) tested; dot speed follows the actual current; rotate keeps wires connected; Move tool added |
 
 ## How I worked with the AI
 
 1. Understand the project and its rules first (Prompts 1 and 2).
 2. Ask the AI to build the simulator from the project brief and test it against hand calculations (Prompt 3).
 3. Review the code against the requirements, then against my teacher's feedback checklist (Prompts 4 and 6).
-4. Fix what the tests find (Prompt 8) and extend the app (Prompt 5).
+4. Fix what the tests find (Prompts 8, 14 and 15) and extend the app (Prompt 5).
 5. Keep the documentation up to date: prompt log and README (Prompts 7 and 9 to 13).
 6. Where a request went against the project rules (AC components), the AI explained why it was not added.
 
@@ -188,6 +189,30 @@ No prompts used this week.
 
 ---
 
+# Week 5 (24 - 30 Dec): Finish
+
+| Prompt 14 | Teacher checklist, Part 2: editor and animation |
+|---|---|
+| **Date** | 25 Dec 2026, 5:49 pm |
+| **Prompt** | **Request:** This is what I have to do this week. Check my simulator against it and fix whatever does not pass.<br>**Attached:** a screenshot of my running simulator (dark theme, a 12 V loop with a switch, a 1 kΩ and a 5 kΩ resistor), and my teacher’s checklist “Part 2, by Mon 28 Dec: editor and animation”:<br>• Rotate, Delete and Undo; Save, reload, Load (same circuit, same answer).<br>• Switch: open 0 mA, closed 6 mA, flips while running.<br>• Moving current dots (direction, faster for more current) and live V/I labels.<br>• One extra: current source, meters, power table, “check my answer”, image export or circuit library.<br>• Commit at least once in every part, and keep PROMPTS.md up to date (each prompt and whether it worked). |
+
+| AI response | to Prompt 14 |
+|---|---|
+| **Response** | • Checked the screenshot by hand first: 12 V / (1 kΩ + 5 kΩ) = 2 mA, 2 V across R2, N3 = 10 V. It matched the screen.<br>• Tested every checklist item through the real interface code: rotate (4 turns return to the start), delete and undo/redo, save then load for 5 circuits (same node voltages and currents), and a 12 V / 2 kΩ circuit with a switch (closed 6 mA, open 0 mA, flipped while running, also in a real Chromium browser with no errors).<br>• Found one real problem: the dot speed was scaled by the largest current in the circuit, so in a series loop editing 1 kΩ to 2 kΩ did not change the speed. Fixed: speed now depends on the actual current (1 mA slow, 6 mA faster, 18 mA fastest), and the dot size likewise.<br>• Extras already in the app: current source, power table (power balance shown), circuit library (examples menu) and the light/dark theme.<br>• Re-ran all earlier tests (solver, interface, theme, Part 1 checklist): all pass. Known limit, listed in the README: rotating a part that is already wired does not move its wires. |
+| **Result** | **Worked.**  |
+
+| Prompt 15 | Fix the remaining limits: rotate with wires, and a Move tool |
+|---|---|
+| **Date** | 25 Dec 2026, 5:57 pm |
+| **Prompt** | **Request:** Fix those limits too (rotating a connected part does not move its wires, and parts cannot be moved). Then update the prompts file with everything.<br>**Context:** this follows Prompt 14. The AI had listed the known limits of the simulator: rotating a wired part breaks its connections, there is no Move tool, wires that cross are connected, the ground symbol can be clipped at the bottom edge, and extreme resistance values are untested. |
+
+| AI response | to Prompt 15 |
+|---|---|
+| **Response** | • Rotate now keeps the circuit connected: the part turns about its first terminal and short wires are added from the old end point to the new one. If that route is blocked, it turns the other way; if both are blocked, nothing changes and a message explains why.<br>• Added a Move tool: drag a part or ground and the wires that were attached are extended, so the circuit stays electrically the same.<br>• Tested every part of every example circuit: all 16 rotations worked and gave the same currents as before, 42 moves gave the same currents, and refused moves left the circuit unchanged. Undo reverses a move. Also tried in a real browser with no errors. All earlier tests still pass.<br>• Updated the README (tools, keys, limitations) and this prompt log. Remaining limits: crossing wires always connect, and the drawing can look untidy after many moves. |
+| **Result** | **Worked.**  |
+
+---
+
 # Supporting questions (GitHub and files)
 
 | Date | Question | Outcome |
@@ -202,3 +227,5 @@ No prompts used this week.
 | 19 Dec | How do I give you access, step by step? | Seven steps: Claude settings, Connectors, GitHub, log in, authorize, choose only this repository, tell the AI. |
 | 19 Dec | Should the old prompts file stay as it is or be changed? | Replace it with the new file of the same name; the four old prompts are kept inside. |
 | 19 Dec | Which of the two files should I download? | `PROMPTS.md` for GitHub; `PROMPTS.docx` only for my own use. |
+| 25 Dec | Which limits does the simulator still have? | Listed five: rotating a wired part, no Move tool, crossing wires connect, the ground symbol can be clipped at the bottom edge, extreme resistance values untested. The first two were fixed in Prompt 15. |
+| 25 Dec | What commit message should I use for `index.html`? | Suggested a short message, for example “Update index.html: dot speed, rotate and Move tool”; the README and PROMPTS.md go in a second commit. |
