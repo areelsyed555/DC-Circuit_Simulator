@@ -55,7 +55,7 @@
 - Unconnected resistor-end detection.
 - Shorted voltage-source detection.
 
-**Status: Solver developed; further verification and improvements completed in Part 1 checklist.**
+**Status: Solver developed; Part 1 checklist completed.**
 
 ---
 
@@ -77,7 +77,7 @@
 - Changed a 1 kΩ resistor to 2 kΩ.
 - Verified the resulting current of 4 mA in the 12 V test circuit.
 
-**Status: Core editor features implemented; further improvements may continue.**
+**Status: Core editor features implemented.**
 
 ---
 
@@ -121,13 +121,36 @@
 
 **Part 1 Solver Checklist: Completed**
 
-### Remaining Week 4 Work
-- Improve current-flow animation.
-- Test animation with different circuits.
-- Complete remaining improvements.
-- Continue circuit verification.
+---
 
-**Status: In Progress**
+## Part 2 – Editor and Animation Verification (25 Dec 2026)
+
+The Part 2 checklist was tested on the live GitHub Pages simulator. The user reported that all tests passed.
+
+### Editor Tests
+- **Rotate:** Successfully rotated a component.
+- **Delete:** Successfully deleted a resistor.
+- **Undo:** Restored the deleted resistor using Ctrl+Z.
+- **Save and Reload:** Saved the circuit and reloaded the webpage.
+- **Load:** Successfully loaded the saved circuit again.
+
+### Switch Tests
+- Open switch: current was 0 mA.
+- Closed switch: current returned to the expected value for the test circuit.
+- Tested opening and closing the switch while the simulation was running.
+
+### Animation Tests
+- Moving current dots appeared during simulation.
+- Dots moved in the conventional current direction, from positive to negative.
+- Dots slowed down when the current decreased.
+- Live node-voltage and branch-current labels were visible.
+
+### One Extra Feature – Power Table
+- Power table displayed component power values.
+- Checked the displayed power balance.
+- Total power balance shown: 0 mW.
+
+**Part 2 Editor and Animation Checklist: Completed (based on live tests reported on 25 Dec 2026).**
 
 ---
 
@@ -144,22 +167,26 @@
 - DC current sources.
 - Resistors and wires.
 - Circuit connections.
-- Nodal analysis solver.
+- Nodal analysis solver using G × V = I.
 - Node-voltage calculations.
 - Branch-current calculations.
-- Power calculations.
+- Power calculations and power table.
 - Error handling.
-- Component editing and deletion.
+- Component rotation, editing and deletion.
+- Undo functionality.
+- Circuit save and load.
 - Light and dark themes.
-- Current-flow animation (improvements ongoing).
+- Current-flow animation.
+- Live voltage and current labels.
+- Switch control during simulation.
 
 ## Live Project
 
-https://areelsyed555.github.io/DC-Circuit_Simulator/
+https://areelsyed555.github.io/DC_Circuit_Simulator/
 
 ## GitHub Repository
 
-https://github.com/areelsyed555/DC-Circuit_Simulator
+https://github.com/areelsyed555/DC_Circuit_Simulator
 
 ## Project Documentation
 
@@ -167,22 +194,23 @@ https://github.com/areelsyed555/DC-Circuit_Simulator
 - PROMPTS.md – AI prompts and their results.
 - PROJECT-STATUS.md – Weekly project progress.
 
-## Upcoming Work
+## Remaining Final Work
 
-- Complete current-flow animation.
 - Test additional DC circuits.
 - Verify calculations through hand calculations.
 - Prepare the final project report.
 - Prepare for the project viva.
 - Complete final documentation and demonstration.
+- Prepare and publish the final project version.
 
 ## Overall Project Status
 
 | Project Phase | Status |
 |---|---|
 | Week 1 – Setup | Completed |
-| Week 2 – Solver | Developed |
+| Week 2 – Solver | Developed; Part 1 checklist completed |
 | Week 3 – Circuit Editor | Core features implemented |
-| Week 4 – Animation | In Progress |
+| Week 4 – Animation and Improvements | Work carried forward into Part 2 |
 | Part 1 – Solver Checklist | Completed |
+| Part 2 – Editor and Animation Checklist | Completed (25 Dec 2026) |
 | Final Project | In Progress |
