@@ -180,13 +180,10 @@ The Part 2 checklist was tested on the live GitHub Pages simulator. The user rep
 - Live voltage and current labels.
 - Switch control during simulation.
 
-## Live Project
+## Project Links
 
-https://areelsyed555.github.io/DC_Circuit_Simulator/
-
-## GitHub Repository
-
-https://github.com/areelsyed555/DC_Circuit_Simulator
+- **Live Website:** https://areelsyed555.github.io/DC-Circuit_Simulator/
+- **GitHub Repository:** https://github.com/areelsyed555/DC-Circuit_Simulator
 
 ## Project Documentation
 
