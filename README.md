@@ -15,10 +15,6 @@ A DC circuit simulator that runs in your web browser. Draw a circuit on a grid, 
 
 **Contents:** [Quick start](#quick-start) · [Features](#features) · [How to use](#how-to-use) · [Error messages](#error-messages) · [How the solver works](#how-the-solver-works) · [Tested circuits](#tested-circuits) · [Limitations](#limitations) · [Project files](#project-files) · [About](#about)
 
-![The simulator solving a circuit: 10 V source, a 1 kΩ resistor in series with two 2 kΩ resistors in parallel](screenshot.png)
-
-*A 10 V source feeding a 1 kΩ resistor in series with two 2 kΩ resistors in parallel: 5 mA total, 2.5 mA in each parallel branch, 5 V at the middle node.*
-
 ## Quick start
 
 1. Open the live demo, or download `index.html` and open it in any modern browser. There is nothing to install and it works offline.
@@ -133,7 +129,6 @@ The first five are in the **Examples** menu.
 | `index.html` | The whole application: HTML, CSS and JavaScript, including the solver |
 | `README.md` | This file |
 | `PROMPTS.md` | The log of every AI prompt used, week by week, with the AI's response and the result |
-| `screenshot.png` | The picture shown above |
 
 ## About
 
