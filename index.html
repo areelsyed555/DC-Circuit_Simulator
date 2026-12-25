@@ -49,6 +49,7 @@ input.bad{border-color:var(--err);background:var(--err-bg)}
     <button data-tool="sw" title="Drag to place a switch">Switch</button>
     <button data-tool="isrc" title="Drag to place a DC current source (arrow shows direction)">Current src</button>
     <button data-tool="gnd" title="Click a grid point to place ground">Ground</button>
+    <button data-tool="move" title="Drag a part, wire or ground to move it. Wires that were connected to it are extended so the circuit stays connected.">Move</button>
     <button data-tool="delete" title="Click a part to delete it">Delete</button>
   </div>
   <div class="group">
@@ -467,7 +468,7 @@ function applyTheme(name, save) {
 
 let elements = [], counters = { res: 0, vsrc: 0, isrc: 0, sw: 0 }, nextId = 1;
 let tool = 'select', selectedId = null, running = false, sol = null;
-let placing = null, hover = null;
+let placing = null, hover = null, dragMove = null;
 let history = [], hIdx = -1;
 const phases = new Map();
 let lastT = 0, flashTimer = null;
@@ -543,9 +544,71 @@ function rotateSelected() {
   const e = getSel();
   if (!e || e.type === 'wire' || e.type === 'gnd') return;
   const dx = e.x2 - e.x1, dy = e.y2 - e.y1;
-  const nx = e.x1 - dy, ny = e.y1 + dx;               // 90° clockwise about terminal a
-  if (nx < 0 || nx > GW || ny < 0 || ny > GH) { flash('Cannot rotate here: the part would leave the grid.'); return; }
-  e.x2 = nx; e.y2 = ny;
+  // 90° clockwise about terminal a. If the wires that must follow cannot be routed that way
+  // (something is in the way), the part is turned the other way (anticlockwise) instead.
+  const turns = [[e.x1 - dy, e.y1 + dx], [e.x1 + dy, e.y1 - dx]];
+  let inGrid = false;
+  for (const [nx, ny] of turns) {
+    if (nx < 0 || nx > GW || ny < 0 || ny > GH) continue;
+    inGrid = true;
+    if (relocate(e, e.x1, e.y1, nx, ny)) { commit(); return; }
+  }
+  flash(inGrid ? 'Cannot rotate here: keeping the connections would make a wire cross another part or wire.' : 'Cannot rotate here: the part would leave the grid.');
+}
+
+// ----- keeping connections when a part is rotated or moved -------------------------------
+// A wire is joined to a part only where they share a grid point. When a terminal of a part
+// moves away from a point that other things still touch, a short wire (straight or L-shaped)
+// is added from the old point to the new one, so the circuit stays electrically the same.
+// If that wire would cross or touch something else, nothing is changed and false is returned.
+function coversPoint(e, x, y) {
+  if (e.type === 'gnd') return e.x1 === x && e.y1 === y;
+  return x >= Math.min(e.x1, e.x2) && x <= Math.max(e.x1, e.x2) && y >= Math.min(e.y1, e.y2) && y <= Math.max(e.y1, e.y2);
+}
+const touchedBy = (x, y, list) => list.some(o => coversPoint(o, x, y));
+function linkRoute(ox, oy, nx, ny, others) {
+  const options = (ox === nx || oy === ny)
+    ? [[[ox, oy, nx, ny]]]
+    : [[[ox, oy, nx, oy], [nx, oy, nx, ny]], [[ox, oy, ox, ny], [ox, ny, nx, ny]]];
+  for (const segs of options) {
+    let clear = true;
+    for (const [a, b, c, d] of segs) {
+      const n = Math.max(Math.abs(c - a), Math.abs(d - b));
+      for (let i = 0; i <= n && clear; i++) {
+        const x = a + Math.sign(c - a) * i, y = b + Math.sign(d - b) * i;
+        if ((x === ox && y === oy) || (x === nx && y === ny)) continue;
+        if (touchedBy(x, y, others)) clear = false;
+      }
+    }
+    if (clear) return segs;
+  }
+  return null;
+}
+function relocate(e, nx1, ny1, nx2, ny2) {
+  const rest = elements.filter(o => o.id !== e.id);
+  const moved = Object.assign({}, e, { x1: nx1, y1: ny1 });
+  if (e.type !== 'gnd') { moved.x2 = nx2; moved.y2 = ny2; }
+  const pairs = [[e.x1, e.y1, nx1, ny1]];
+  if (e.type !== 'gnd') pairs.push([e.x2, e.y2, nx2, ny2]);
+  let others = rest.concat([moved]);
+  const links = [];
+  for (const [ox, oy, nx, ny] of pairs) {
+    if ((ox === nx && oy === ny) || !touchedBy(ox, oy, rest)) continue;
+    const segs = linkRoute(ox, oy, nx, ny, others);
+    if (!segs) return false;
+    for (const sg of segs) { const w = { type: 'wire', x1: sg[0], y1: sg[1], x2: sg[2], y2: sg[3] }; links.push(w); others = others.concat([w]); }
+  }
+  e.x1 = nx1; e.y1 = ny1;
+  if (e.type !== 'gnd') { e.x2 = nx2; e.y2 = ny2; }
+  for (const w of links) createElement('wire', w.x1, w.y1, w.x2, w.y2);
+  return true;
+}
+function moveElement(e, dx, dy) {
+  const nx1 = e.x1 + dx, ny1 = e.y1 + dy;
+  const nx2 = e.type === 'gnd' ? 0 : e.x2 + dx, ny2 = e.type === 'gnd' ? 0 : e.y2 + dy;
+  const inb = (x, y) => x >= 0 && x <= GW && y >= 0 && y <= GH;
+  if (!inb(nx1, ny1) || (e.type !== 'gnd' && !inb(nx2, ny2))) { flash('Cannot move there: it would leave the grid.'); return; }
+  if (!relocate(e, nx1, ny1, nx2, ny2)) { flash('Cannot move there: keeping the connections would make a wire cross another part or wire. Try a different spot.'); return; }
   commit();
 }
 
@@ -601,6 +664,10 @@ cv.addEventListener('pointerdown', ev => {
     const hit = hitTest(fx, fy);
     if (hit && running && hit.type === 'sw') { hit.closed = !hit.closed; selectedId = hit.id; commit(); }
     else { selectedId = hit ? hit.id : null; updateProps(); }
+  } else if (tool === 'move') {
+    const hit = hitTest(fx, fy);
+    selectedId = hit ? hit.id : null; updateProps();
+    dragMove = hit ? { id: hit.id, gx: gx, gy: gy, dx: 0, dy: 0 } : null;
   } else if (tool === 'delete') {
     const hit = hitTest(fx, fy);
     if (hit) { elements = elements.filter(e => e.id !== hit.id); if (selectedId === hit.id) selectedId = null; commit(); }
@@ -614,8 +681,15 @@ cv.addEventListener('pointermove', ev => {
   const { fx, fy } = gridPos(ev);
   hover = { x: snap(fx, GW), y: snap(fy, GH) };
   if (placing) { placing.ex = hover.x; placing.ey = hover.y; }
+  if (dragMove) { dragMove.dx = hover.x - dragMove.gx; dragMove.dy = hover.y - dragMove.gy; }
 });
 cv.addEventListener('pointerup', ev => {
+  if (dragMove) {
+    const d = dragMove, e = elements.find(o => o.id === d.id);
+    dragMove = null;
+    if (e && (d.dx || d.dy)) moveElement(e, d.dx, d.dy);
+    return;
+  }
   if (!placing) return;
   const { fx, fy } = gridPos(ev);
   const gx = snap(fx, GW), gy = snap(fy, GH);
@@ -628,7 +702,7 @@ cv.addEventListener('pointerup', ev => {
   placing = null;
 });
 cv.addEventListener('pointerleave', () => { hover = null; });
-cv.addEventListener('pointercancel', () => { placing = null; });
+cv.addEventListener('pointercancel', () => { placing = null; dragMove = null; });
 
 document.addEventListener('keydown', ev => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
@@ -637,12 +711,12 @@ document.addEventListener('keydown', ev => {
   else if (mod && k === 'y') { ev.preventDefault(); redo(); }
   else if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); deleteSelected(); }
   else if (k === 'r' && !mod) rotateSelected();
-  else if (ev.key === 'Escape') { placing = null; selectedId = null; updateProps(); }
+  else if (ev.key === 'Escape') { placing = null; dragMove = null; selectedId = null; updateProps(); }
 });
 
 // ----- toolbar ------------------------------------------------------------------------------
 document.querySelectorAll('#tools button').forEach(b => {
-  b.addEventListener('click', () => { tool = b.dataset.tool; placing = null; updateAll(); });
+  b.addEventListener('click', () => { tool = b.dataset.tool; placing = null; dragMove = null; updateAll(); });
 });
 $('themeBtn').addEventListener('click', () => applyTheme(COL === THEMES.dark ? 'light' : 'dark', true));
 $('runBtn').addEventListener('click', () => { running = !running; resolve(); updateAll(); });
@@ -765,7 +839,7 @@ function updateAll() {
   rb.classList.toggle('on', running);
   $('undoBtn').disabled = hIdx <= 0;
   $('redoBtn').disabled = hIdx >= history.length - 1;
-  cv.style.cursor = tool === 'select' ? 'default' : (tool === 'delete' ? 'not-allowed' : 'crosshair');
+  cv.style.cursor = tool === 'select' ? 'default' : (tool === 'delete' ? 'not-allowed' : (tool === 'move' ? 'move' : 'crosshair'));
   updateProps();
   updateTables();
 }
@@ -851,13 +925,14 @@ function dotsOnPath(k, x1, y1, x2, y2, cur, imax, dt) {
   const horiz = y1 === y2;
   const c1 = px(horiz ? x1 : y1), c2 = px(horiz ? x2 : y2);
   const lo = Math.min(c1, c2), hi = Math.max(c1, c2);
-  const speed = 20 + 110 * Math.min(1, a / imax);
+  // Speed depends on the actual current (not on the other currents in the circuit): 1 mA ~ 38, 6 mA ~ 70, 18 mA ~ 96 px/s.
+  const speed = Math.min(220, 20 + 60 * Math.log10(1 + a / 1e-3));
   const dirAxis = Math.sign(cur) * (c2 > c1 ? 1 : -1);
   let ph = (phases.get(k) || 0) + dirAxis * speed * dt;
   ph = ((ph % SP) + SP) % SP;
   phases.set(k, ph);
   ctx.fillStyle = COL.dot;
-  const r = 1.8 + 2.2 * Math.min(1, a / imax);
+  const r = Math.min(4, 1.8 + 0.8 * Math.log10(1 + a / 1e-3));
   for (let c = lo + ((((ph - lo) % SP) + SP) % SP); c <= hi + 0.01; c += SP) {
     ctx.beginPath(); ctx.arc(horiz ? c : px(x1), horiz ? px(y1) : c, r, 0, Math.PI * 2); ctx.fill();
   }
@@ -918,6 +993,17 @@ function draw(t) {
   if (running && sol && !sol.ok && sol.at) {
     ctx.strokeStyle = COL.err; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(px(sol.at.x), px(sol.at.y), 16 + 3 * Math.sin(t / 200), 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // ghost while moving a part
+  if (dragMove && (dragMove.dx || dragMove.dy)) {
+    const e = elements.find(o => o.id === dragMove.id);
+    if (e) {
+      const g = Object.assign({}, e, { x1: e.x1 + dragMove.dx, y1: e.y1 + dragMove.dy });
+      if (e.type !== 'gnd') { g.x2 = e.x2 + dragMove.dx; g.y2 = e.y2 + dragMove.dy; }
+      if (e.type === 'gnd') { ctx.save(); ctx.globalAlpha = 0.55; drawGround(g, acc); ctx.restore(); }
+      else drawPart(g, acc, 0.55);
+    }
   }
 
   // preview while dragging
